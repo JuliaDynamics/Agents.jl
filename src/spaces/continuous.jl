@@ -68,9 +68,9 @@ on the Euclidean distance between two points in `ContinuousSpace`.
 In `ContinuousSpace` `nearby_*` searches are accelerated using a grid system; see
 discussion around the keyword `spacing` below. By default, `nearby_*` has the keyword
 `search` set to `:approximate`, which means that it doesn't do an exact search, but
-can be a possible overestimation, including agent IDs whose distance slightly exceeds
-`r` with "slightly" being as much as `spacing`. If you want exact searches set the keyword
-`search` to `:exact` in `nearby_*`.
+can be a possible overestimation, including agent IDs whose distance exceeds `r` by
+up to `(1 + 2√D) * spacing` for a `D`-dimensional space. If you want exact searches
+set the keyword `search` to `:exact` in `nearby_*`.
 
 ## Keywords
 * `periodic = true`: Whether the space is periodic or not. If set to
@@ -219,10 +219,12 @@ function nearby_ids(pos::ContinuousPos, model::ABM{<:ContinuousSpace}, r = 1; se
 end
 
 function nearby_ids_approx(pos::ContinuousPos, model::ABM{<:ContinuousSpace}, r = 1)
-    # Calculate maximum grid distance (distance + distance from cell center)
+    # Calculate maximum grid distance (distance + distance of the position and of
+    # any agent from their cell centers)
     δ = distance_from_cell_center(pos, model)
+    spacing = abmspace(model).spacing
     # Ceiling since we want always to overestimate the radius
-    grid_r = ceil(Int, (r + δ) / abmspace(model).spacing)
+    grid_r = ceil(Int, (r + δ + spacing * sqrt(length(pos)) / 2) / spacing)
     # Then return the ids within this distance, using the internal grid space
     # and iteration via `GridSpaceIdIterator`, see spaces/grid_multi.jl
     focal_cell = pos2cell(pos, model)

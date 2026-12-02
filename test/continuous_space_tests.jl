@@ -234,6 +234,29 @@ using LinearAlgebra: norm, dot
             @test collect(nearby_ids(a.pos, model, r1)) == [1, 2]
             @test collect(nearby_ids(a.pos, model, r1; search = :exact)) == [1, 2]
         end
+
+        @testset "agents away from cell centers" begin
+            space = ContinuousSpace((8.0, 8.0); spacing = 1.0, periodic = false)
+            model = StandardABM(ContinuousAgent{2, Float64}, space; warn_deprecation = false)
+            a = add_agent!(SVector(4.01, 3.01), model, SVector(0.0, 0.0))
+            @test collect(nearby_ids(SVector(2.5, 2.5), model, 2.0; search = :exact)) == [a.id]
+
+            for D in (2, 3), periodic in (false, true)
+                rng = StableRNG(42)
+                space = ContinuousSpace(ntuple(_ -> 8.0, D); spacing = 1.0, periodic)
+                model = StandardABM(ContinuousAgent{D, Float64}, space; rng, warn_deprecation = false)
+                for _ in 1:200
+                    add_agent!(model, zero(SVector{D, Float64}))
+                end
+                @test all(1:200) do _
+                    pos = random_position(model)
+                    r = 3 * rand(rng)
+                    found = sort!(collect(nearby_ids(pos, model, r; search = :exact)))
+                    expected = sort!(filter(id -> euclidean_distance(pos, model[id].pos, model) ≤ r, collect(allids(model))))
+                    found == expected
+                end
+            end
+        end
     end
 
 
