@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          # Pinned to 1.12 until Crux allows CUDA 6: no CUDA 5.x release
-          # precompiles on Julia 1.13 (see #1225).
+          # Pinned to 1.12: on Julia 1.13 the `sample!` test (randomness_tests.jl)
+          # and the OSM route planning test (osm_tests.jl) fail.
           - '1.12'
         os:  [windows-latest]
         arch:
@@ -58,8 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          # Pinned to 1.12 until Crux allows CUDA 6 (see #1225).
-          - '1.12'
+          - '1'
         os:
           - ubuntu-latest
         arch:

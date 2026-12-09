@@ -28,14 +28,6 @@
 #
 #     This functionality is formally a package extension. To access it you need to be `using Crux`.
 
-# !!! note "Currently capped at Julia 1.12"
-#
-#     `Crux` depends on CUDA.jl v5, which does not precompile on Julia 1.13 or newer,
-#     so `using Crux` fails there, even on machines without a GPU.
-#     Until this is resolved, use Julia 1.12 for reinforcement learning
-#     (e.g., with juliaup: `juliaup add 1.12` and then start Julia with `julia +1.12`).
-#     See [issue #1225](https://github.com/JuliaDynamics/Agents.jl/issues/1225) for the current status.
-
 # !!! note "Reinforcement Learning fundamentals assummed"
 #
 #     The discussion in this tutorial assumes you are familiar with the fundamentals of
