@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="400" viewBox="0 0 2400 1600">
+<defs>
+  <clipPath id="clip110">
+    <rect x="0" y="0" width="2400" height="1600"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip110)" d="M0 1600 L2400 1600 L2400 0 L0 0  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip111">
+    <rect x="262" y="47" width="2091" height="1306"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip110)" d="M262.399 1351.94 L2352.76 1351.94 L2352.76 47.2441 L262.399 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="321.56,1351.94 321.56,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="715.967,1351.94 715.967,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="1110.37,1351.94 1110.37,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="1504.78,1351.94 1504.78,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="1899.19,1351.94 1899.19,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="2293.59,1351.94 2293.59,47.2441 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,1212.45 2352.76,1212.45 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,1042.47 2352.76,1042.47 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,872.487 2352.76,872.487 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,702.505 2352.76,702.505 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,532.523 2352.76,532.523 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,362.541 2352.76,362.541 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; stroke-opacity:0.1; fill:none" points="262.399,192.559 2352.76,192.559 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,1351.94 2352.76,1351.94 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="321.56,1351.94 321.56,1333.04 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="715.967,1351.94 715.967,1333.04 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1110.37,1351.94 1110.37,1333.04 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1504.78,1351.94 1504.78,1333.04 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1899.19,1351.94 1899.19,1333.04 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2293.59,1351.94 2293.59,1333.04 "/>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 321.56, 1415.93)" x="321.56" y="1415.93">0</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:start;" transform="rotate(0, 622.02, 1430)" x="622.02" y="1430">5.00×10</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:40px; text-anchor:start;" transform="rotate(0, 789.626, 1402.59)" x="789.626" y="1402.59">3</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:start;" transform="rotate(0, 1016.43, 1430)" x="1016.43" y="1430">1.00×10</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:40px; text-anchor:start;" transform="rotate(0, 1184.03, 1402.59)" x="1184.03" y="1402.59">4</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:start;" transform="rotate(0, 1410.83, 1430)" x="1410.83" y="1430">1.50×10</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:40px; text-anchor:start;" transform="rotate(0, 1578.44, 1402.59)" x="1578.44" y="1402.59">4</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:start;" transform="rotate(0, 1805.24, 1430)" x="1805.24" y="1430">2.00×10</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:40px; text-anchor:start;" transform="rotate(0, 1972.85, 1402.59)" x="1972.85" y="1402.59">4</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:start;" transform="rotate(0, 2199.65, 1430)" x="2199.65" y="1430">2.50×10</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:40px; text-anchor:start;" transform="rotate(0, 2367.25, 1402.59)" x="2367.25" y="1402.59">4</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:69px; text-anchor:middle;" transform="rotate(0, 1307.58, 1523.66)" x="1307.58" y="1523.66">Training Steps</text>
+</g>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,1351.94 262.399,47.2441 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,1212.45 281.297,1212.45 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,1042.47 281.297,1042.47 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,872.487 281.297,872.487 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,702.505 281.297,702.505 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,532.523 281.297,532.523 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,362.541 281.297,362.541 "/>
+<polyline clip-path="url(#clip110)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="262.399,192.559 281.297,192.559 "/>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 1229.95)" x="184.098" y="1229.95">−3.5</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 1059.97)" x="184.098" y="1059.97">−3.0</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 889.987)" x="184.098" y="889.987">−2.5</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 720.005)" x="184.098" y="720.005">−2.0</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 550.023)" x="184.098" y="550.023">−1.5</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 380.041)" x="184.098" y="380.041">−1.0</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:50px; text-anchor:middle;" transform="rotate(0, 184.098, 210.059)" x="184.098" y="210.059">−0.5</text>
+</g>
+<g clip-path="url(#clip110)">
+<text style="fill:#000000; fill-opacity:1; font-family:Book Antiqua,Palatino,Palatino Linotype,Palatino LT STD,Georgia,serif; font-size:69px; text-anchor:middle;" transform="rotate(-90, 88.3402, 699.591)" x="88.3402" y="699.591">Undiscounted Return</text>
+</g>
+<polyline clip-path="url(#clip111)" style="stroke:#009af9; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:0.3; fill:none" points="321.56,1315.01 715.967,1178.97 1110.37,906.804 1504.78,594.38 1899.19,182.037 2293.59,84.1694 "/>
+<polyline clip-path="url(#clip111)" style="stroke:#009af9; stroke-linecap:round; stroke-linejoin:round; stroke-width:8; stroke-opacity:1; fill:none" points="321.56,1315.01 715.967,1260.6 1110.37,1119.08 1504.78,909.2 1899.19,618.335 2293.59,404.669 "/>
+</svg>
