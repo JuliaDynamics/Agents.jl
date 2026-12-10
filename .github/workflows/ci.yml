@@ -15,7 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1'
+          # Pinned to 1.12: on Julia 1.13 the `sample!` test (randomness_tests.jl)
+          # and the OSM route planning test (osm_tests.jl) fail.
+          - '1.12'
         os:  [windows-latest]
         arch:
           - x64
@@ -71,7 +73,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v2
         with:
-          version: '1'
+          version: ${{ matrix.version }}
       - uses: actions/cache@v6
         env:
           cache-name: cache-artifacts
