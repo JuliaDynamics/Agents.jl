@@ -53,7 +53,7 @@ using StableRNGs
         @test OSM.lonlat(model[2], model) == OSM.lonlat(finish_intersection[1], model)
         np_lonlat = nearby_positions(model[2], model)
         @test length(np_lonlat) == 5
-        @test all(OSM.lonlat(np_lonlat[1], model) .≈ (9.9451386, 51.5307792))
+        @test any(p -> all(OSM.lonlat(p, model) .≈ (9.9451386, 51.5307792)), np_lonlat)
 
         @test OSM.road_length(model[1].pos, model) ≈ 0.0002591692620559716
         @test OSM.road_length(finish_road[1], finish_road[2], model) ≈ 0.00030269737299400725

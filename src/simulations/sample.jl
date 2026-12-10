@@ -25,9 +25,11 @@ function sample!(
         replace = true
     )
     nagents(model) == 0 && return nothing
-    org_ids = collect(allids(model))
+    # sort so that the result for a given rng doesn't depend on the container's
+    # iteration order (e.g. `Dict` order changes between Julia versions)
+    org_ids = sort!(collect(allids(model)))
     if weight !== nothing
-        weights = Weights([get_data(a, weight, identity) for a in allagents(model)])
+        weights = Weights([get_data(model[id], weight, identity) for id in org_ids])
         new_ids = sample(abmrng(model), org_ids, weights, n, replace = replace)
     else
         new_ids = sample(abmrng(model), org_ids, n, replace = replace)
