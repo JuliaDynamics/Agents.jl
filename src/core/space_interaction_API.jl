@@ -14,7 +14,9 @@ fields should be supplied. See the top of src/core/agents.jl for examples.
 export move_agent!,
     add_agent!,
     add_agent_own_pos!,
+    add_agent_to_space!,
     remove_agent!,
+    remove_agent_from_space!,
     remove_all!,
     random_position,
     nearby_positions,
@@ -35,19 +37,39 @@ Return a random position in the model's space (always with appropriate Type).
 random_position(model) = notimplemented(model)
 
 """
-    add_agent_to_space!(agent, model)
+    add_agent_to_space!(agent, model) → agent
 
-Add the agent to the underlying space structure at the agent's own position.
-This function is called after the agent is already inserted into the model dictionary
-and `maxid` has been updated. This function is NOT part of the public API.
+Add `agent` to the model's space at the agent's own position (`agent.pos`),
+without touching the model's agent container.
+
+[`add_agent!`](@ref), [`add_agent_own_pos!`](@ref) and [`move_agent!`](@ref) already
+call this function, so you only need it to put back an agent that you took out of the
+space with [`remove_agent_from_space!`](@ref) while keeping it in the model.
+
+The agent must not already be in the space. Depending on the space, adding it twice
+either throws an error (`GridSpaceSingle`, if the position is occupied) or stores the
+agent twice, so that it is returned twice by [`nearby_ids`](@ref).
 """
 add_agent_to_space!(agent, model) = notimplemented(model)
 
 """
-    remove_agent_from_space!(agent, model)
-Remove the agent from the underlying space structure.
-This function is called after the agent is already removed from the model container.
-This function is NOT part of the public API.
+    remove_agent_from_space!(agent, model) → agent
+
+Remove `agent` from the model's space, without removing it from the model itself.
+The agent keeps its `pos` field and stays in the model: it is still returned by
+[`allagents`](@ref), `model[id]` and [`nagents`](@ref), and it is still stepped by the
+model's scheduler. But spatial queries such as [`nearby_ids`](@ref) no longer find it,
+and in `GridSpaceSingle` its position counts as empty.
+Use [`add_agent_to_space!`](@ref) to put it back in the space at `agent.pos`.
+
+This is useful when agents temporarily leave the space but should keep existing,
+for example agents that are in transit between locations.
+
+[`remove_agent!`](@ref) and [`move_agent!`](@ref) already call this function, so you do
+not need to call it yourself when removing or moving agents.
+Both of them, as well as calling this function twice, throw an error if the agent is
+not in the space at that moment, so put the agent back with [`add_agent_to_space!`](@ref)
+before moving or removing it.
 """
 remove_agent_from_space!(agent, model) = notimplemented(model)
 

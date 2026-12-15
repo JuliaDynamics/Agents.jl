@@ -496,6 +496,7 @@ function Agents.remove_agent_from_space!(
     )
     prev = abmspace(model).s[agent.pos[1]]
     ai = findfirst(i -> i == Agents.getid(agent), prev)
+    isnothing(ai) && error(lazy"Tried to remove agent with ID $(Agents.getid(agent)) from the space, but that agent is not on the space")
     deleteat!(prev, ai)
     return agent
 end
