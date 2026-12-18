@@ -791,6 +791,32 @@ end
     end
 end
 
+abstract type AbstractKind1096 end
+struct KindA1096 <: AbstractKind1096 end
+struct KindB1096 <: AbstractKind1096 end
+
+@testset "Issue #1096 fix" begin
+    @agent struct KindAgent(NoSpaceAgent)
+        kind::AbstractKind1096
+        amount::Real
+        weight::Float64
+    end
+    function change!(agent, model)
+        agent.kind = KindB1096()
+        agent.amount = 0.5
+    end
+    model = StandardABM(KindAgent; agent_step! = change!, warn = false, warn_deprecation = false)
+    add_agent!(model, KindA1096(), 1, 2.0)
+    add_agent!(model, KindB1096(), 2, 3.0)
+
+    df, _ = run!(model, 1; adata = [:kind, :amount, :weight])
+    @test df.kind == [KindA1096(), KindB1096(), KindB1096(), KindB1096()]
+    @test df.amount == [1, 2, 0.5, 0.5]
+    # the type of the other columns does not change
+    @test df.time isa Vector{Int}
+    @test df.weight isa Vector{Float64}
+end
+
 @testset "Issue #179 fix" begin
     # only ids sorted, not properties
     model = StandardABM(Agent2, warn_deprecation = false)

@@ -479,6 +479,7 @@ function collect_agent_data!(df, model, properties::Vector, step::Int = 0; kwarg
     for fn in properties
         _add_col_data!(dd, eltype(df[!, dataname(fn)]), fn, alla; kwargs...)
     end
+    foreach(name -> _widen_column!(df, name, dd[!, name]), names(dd))
     append!(df, dd)
     return df
 end
@@ -694,6 +695,14 @@ function _add_col_data!(
     ) where {T >: Missing}
     return dd[!, dataname(property)] =
         collect(get_data_missing(a, property, obtainer) for a in agent_iter)
+end
+# The initial type of a column comes from the data of a single agent,
+# so the column must be widened if it cannot store the new `data`.
+function _widen_column!(df, name, data)
+    col = df[!, name]
+    all(x -> x isa eltype(col), data) && return
+    df[!, name] = convert(Vector{promote_type(eltype(col), eltype(data))}, col)
+    return
 end
 # Normal aggregates
 function _add_col_data!(
