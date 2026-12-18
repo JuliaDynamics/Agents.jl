@@ -45,7 +45,7 @@ AgentsRL = ["Crux", "POMDPs", "Flux"]
 AgentsVisualizations = "Makie"
 
 [compat]
-Arrow = "2"
+Arrow = "2, 3"
 CSV = "0.9.7, 0.10, 1"
 CommonSolve = "0.2.4"
 Crux = "0.1, 0.2"
