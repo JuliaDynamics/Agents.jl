@@ -2,6 +2,8 @@
 
 - REPL tab-completion for `model.` now lists user-facing model properties
   instead of internal ABM fields (#1202, #1220).
+- Dimension-dependent distances, such as `r = (1, 3)`, now work for all `nearby_*`
+  functions in `GridSpace` and `GridSpaceSingle`, periodic or not (#1053).
 
 # v7
 
