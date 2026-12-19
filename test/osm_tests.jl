@@ -144,4 +144,16 @@ using StableRNGs
         @test OSM.distance(pos_1, finish_intersection, model) ≈ len
         @test OSM.route_length(model[1], model) ≈ len
     end
+
+    @testset "add/remove agents from the space only" begin
+        agent = add_agent!(start_intersection, model)
+        remove_agent_from_space!(agent, model)
+        @test model[agent.id] === agent
+        @test agent.id ∉ abmspace(model).s[agent.pos[1]]
+        @test_throws ErrorException remove_agent_from_space!(agent, model)
+        add_agent_to_space!(agent, model)
+        @test agent.id in abmspace(model).s[agent.pos[1]]
+        remove_agent!(agent, model)
+        @test !haskey(Agents.agent_container(model), agent.id)
+    end
 end

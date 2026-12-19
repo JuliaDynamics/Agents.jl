@@ -52,7 +52,12 @@ function add_agent_to_space!(a::AbstractAgent, model::ABM{<:GridSpaceSingle})
 end
 
 function remove_agent_from_space!(a::AbstractAgent, model::ABM{<:GridSpaceSingle})
-    abmspace(model).stored_ids[a.pos...] = 0
+    stored_ids = abmspace(model).stored_ids
+    # Only clear the position if it holds this agent, so that an agent that is not in
+    # the space cannot remove another agent that now occupies its position.
+    stored_ids[a.pos...] == getid(a) ||
+        error(lazy"Tried to remove $(a) from the space, but that agent is not on the space")
+    stored_ids[a.pos...] = 0
     return a
 end
 

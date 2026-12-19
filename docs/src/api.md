@@ -111,6 +111,7 @@ OpenStreetMapSpace
 ```@docs
 add_agent!
 add_agent_own_pos!
+add_agent_to_space!
 replicate!
 random_position
 ```
@@ -136,6 +137,7 @@ move_along_route!`  of the respective submodules.
 
 ```@docs
 remove_agent!
+remove_agent_from_space!
 remove_all!
 Agents.sample!
 ```

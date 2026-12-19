@@ -1,3 +1,11 @@
+# v7.2
+
+- `add_agent_to_space!` and `remove_agent_from_space!` are now public and exported.
+  They let an agent leave the space while staying in the model, and be put back later (#1154).
+- `remove_agent_from_space!` in `GridSpaceSingle` now throws an error if the agent is not
+  in the space, like the other spaces, instead of clearing whichever agent is at its position.
+  `OpenStreetMapSpace` gives the same clear error instead of a `MethodError`.
+
 # v7.1
 
 - REPL tab-completion for `model.` now lists user-facing model properties
