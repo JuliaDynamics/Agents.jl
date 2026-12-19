@@ -7,6 +7,7 @@ function Agents.abmexploration(
         alabels = nothing,
         mlabels = nothing,
         plotkwargs = NamedTuple(),
+        linesaxes = NamedTuple(),
         kwargs...
     )
     fig, ax, abmobs = abmplot(
@@ -18,11 +19,11 @@ function Agents.abmexploration(
     !isnothing(adata) && @assert eltype(adata) <: Tuple "Only aggregated agent data are allowed."
     !isnothing(alabels) && @assert length(alabels) == length(adata)
     !isnothing(mlabels) && @assert length(mlabels) == length(mdata)
-    init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotkwargs)
+    init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotkwargs, linesaxes)
     return fig, abmobs
 end
 
-function init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotkwargs)
+function init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotkwargs, linesaxes)
     stepclick, resetclick = abmobs.stepclick, abmobs.resetclick
     La = isnothing(adata) ? 0 : size(abmobs.adf[])[2] - 1
     Lm = isnothing(mdata) ? 0 : size(abmobs.mdf[])[2] - 1
@@ -40,7 +41,7 @@ function init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotk
                 $(abmobs.adf)[:, y_label]
             )
         )
-        ax = plotlayout[i, :] = Axis(fig)
+        ax = plotlayout[i, :] = Axis(fig; linesaxes...)
         push!(axs, ax)
         # Makie axis labels require AbstractString; allow Symbol labels (#926 thread).
         ax.ylabel = string(isnothing(alabels) ? y_label : alabels[i])
@@ -60,7 +61,7 @@ function init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotk
                 $(abmobs.mdf)[:, y_label]
             )
         )
-        ax = plotlayout[i + La, :] = Axis(fig)
+        ax = plotlayout[i + La, :] = Axis(fig; linesaxes...)
         push!(axs, ax)
         ax.ylabel = string(isnothing(mlabels) ? y_label : mlabels[i])
         c = JULIADYNAMICS_COLORS[mod1(i + La, 3)]
@@ -76,7 +77,7 @@ function init_abm_data_plots!(fig, abmobs, adata, mdata, alabels, mlabels, plotk
             hidexdecorations!(ax, grid = false)
         end
     end
-    axs[end].xlabel = "time"
+    haskey(linesaxes, :xlabel) || (axs[end].xlabel = "time")
 
     # Trigger correct, and efficient, linking of x-axis
     linkxaxes!(axs[end], axs[1:(end - 1)]...)

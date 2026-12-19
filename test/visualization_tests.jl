@@ -41,6 +41,31 @@ using Test
         @test true
     end
 
+    @testset "abmexploration" begin
+        grow!(model) = (abmproperties(model)[:n] *= 10)
+        model = StandardABM(
+            GridAgent{2}, GridSpace((10, 10));
+            model_step! = grow!, properties = Dict(:n => 1)
+        )
+        add_random_agents!(model)
+        adata, mdata = [(a -> a.pos[1], sum)], [:n]
+        alabels, mlabels = ["x"], ["n"]
+        data_axes(fig) = [c for c in fig.content if c isa Axis && c.ylabel[] in ("x", "n")]
+
+        fig, _ = abmexploration(model; adata, mdata, alabels, mlabels)
+        @test length(data_axes(fig)) == 2
+        @test all(ax -> ax.yscale[] == identity, data_axes(fig))
+        @test data_axes(fig)[end].xlabel[] == "time"
+
+        linesaxes = (yscale = log10, xlabel = "days")
+        fig, abmobs = abmexploration(model; adata, mdata, alabels, mlabels, linesaxes)
+        @test all(ax -> ax.yscale[] == log10 && ax.xlabel[] == "days", data_axes(fig))
+        # only the data plots change
+        @test count(c -> c isa Axis && c.yscale[] == log10, fig.content) == 2
+        step!(abmobs, 2)
+        @test abmobs.mdf[].n == [1, 100]
+    end
+
     @testset "OpenStreetMapSpace" begin
         osm = OSM.test_map()
         model = StandardABM(OSMAgent, OpenStreetMapSpace(osm); agent_step! = dummy_step!)
