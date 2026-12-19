@@ -467,3 +467,28 @@ end
     @test E <: AbstractE && E <: AbstractE
     @test f isa E && g isa E
 end
+
+@agent struct PrettyAgent(GridAgent{2})
+    mood::Bool
+    group::Int
+end
+
+@testset "Agent pretty printing" begin
+    agent = PrettyAgent(1, (2, 3), true, 4)
+    shown = sprint(show, MIME"text/plain"(), agent)
+    @test shown == """
+        PrettyAgent
+          id::$(Int) = 1
+          pos::Tuple{$(Int), $(Int)} = (2, 3)
+          mood::Bool = true
+          group::$(Int) = 4"""
+    # The compact two-argument form is unchanged.
+    @test repr(agent) == "PrettyAgent(1, (2, 3), true, 4)"
+    @test sprint(show, [agent]) == "PrettyAgent[PrettyAgent(1, (2, 3), true, 4)]"
+
+    hawk = (Animal ∘ Hawk)(1, (1, 1), 1.0, 2.0, 3)
+    shown = sprint(show, MIME"text/plain"(), hawk)
+    @test startswith(shown, "Animal (variant Hawk{Float64, Float64, $(Int)})\n")
+    @test occursin("\n  flight_speed::$(Int) = 3", shown)
+    @test !occursin("variants::", shown)
+end
