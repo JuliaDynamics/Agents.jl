@@ -2,6 +2,8 @@
 
 - REPL tab-completion for `model.` now lists user-facing model properties
   instead of internal ABM fields (#1202, #1220).
+- `run!` can now collect agent data whose type differs between agents or changes
+  during the simulation (#1096).
 
 # v7
 
