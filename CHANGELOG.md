@@ -2,6 +2,8 @@
 
 - REPL tab-completion for `model.` now lists user-facing model properties
   instead of internal ABM fields (#1202, #1220).
+- New keyword `linesaxes` in `abmexploration` to customize the axes of the collected
+  data plots, for example with a logarithmic scale (#1136).
 
 # v7
 

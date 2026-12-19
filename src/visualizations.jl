@@ -180,6 +180,9 @@ guidance.
 * `axis = NamedTuple()`: Keywords to customize the created Axis.
 * `plotkwargs = NamedTuple()`: Keywords to customize the styling of the resulting
   [`scatterlines`](https://makie.juliaplots.org/dev/examples/plotting_functions/scatterlines/index.html) plots.
+* `linesaxes = NamedTuple()`: Keywords to customize the axes of the `scatterlines` plots,
+  like `axis` does for the model plot. For example, `linesaxes = (yscale = log10,)`
+  makes the y-axes logarithmic. Use `alabels, mlabels` to change the y-labels.
 """
 function abmexploration end
 export abmexploration
