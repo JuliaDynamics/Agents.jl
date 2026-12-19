@@ -490,4 +490,37 @@ using StableRNGs
 
 end
 
-# TODO: Test nearby_ids(r = Tuple)
+@testset "dimension-dependent distances" begin
+    @testset "$(SpaceType), periodic = $(periodic)" for SpaceType in (GridSpace, GridSpaceSingle),
+            periodic in (true, false, (true, false))
+
+        dims = (6, 7)
+        model = StandardABM(
+            GridAgent{2}, SpaceType(dims; periodic, metric = :chebyshev);
+            warn_deprecation = false
+        )
+        for pos in positions(model)
+            add_agent!(pos, model)
+        end
+        wraps = periodic isa Bool ? (periodic, periodic) : periodic
+        distance(a, b, i) = wraps[i] ? min(abs(a[i] - b[i]), dims[i] - abs(a[i] - b[i])) : abs(a[i] - b[i])
+        # center, corners, and radii that are larger than the space
+        for pos in ((3, 4), (1, 1), (6, 7), (1, 4)), r in ((1, 2), (0, 2), (2, 0), (3, 3), (10, 1), (1, 10))
+            expected = sort([p for p in positions(model) if all(i -> distance(pos, p, i) <= r[i], 1:2)])
+            found = collect(nearby_ids(pos, model, r))
+            @test sort([model[id].pos for id in found]) == expected
+            @test sort(collect(nearby_positions(pos, model, r))) == filter(!=(pos), expected)
+            agent = model[only(a.id for a in allagents(model) if a.pos == pos)]
+            @test sort([a.pos for a in nearby_agents(agent, model, r)]) == filter(!=(pos), expected)
+            @test random_nearby_position(pos, model, r) in expected
+        end
+        @test sort(collect(nearby_positions((3, 4), model, (2, 2)))) ==
+            sort(collect(nearby_positions((3, 4), model, 2)))
+    end
+    model = StandardABM(GridAgent{2}, GridSpace((6, 7)); warn_deprecation = false)
+    add_agent!((1, 1), model)
+    @test collect(nearby_ids((6, 1), model, [(1, 0:1)])) == [1]
+    model = StandardABM(GridAgent{2}, GridSpace((6, 7); metric = :euclidean); warn_deprecation = false)
+    @test_throws ArgumentError nearby_positions((1, 1), model, (1, 2))
+    @test_throws ArgumentError nearby_ids((1, 1), model, (1, 2))
+end
