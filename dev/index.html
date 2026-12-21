@@ -11,7 +11,7 @@
   journal = {{SIMULATION}},
   volume = {0},
   number = {0},
-}</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/JuliaDynamics/Agents.jl/blob/4610e5ecd5e9b2c25bb4cbdbb0c090d266e297d6/src/Agents.jl#L4-L48">source</a></section></details></article><div class="admonition is-info" id="Star-us-on-GitHub!-9939de0e71a436f1"><header class="admonition-header">Star us on GitHub!<a class="admonition-anchor" href="#Star-us-on-GitHub!-9939de0e71a436f1" title="Permalink"></a></header><div class="admonition-body"><p>If you have found this package useful, please consider starring it on <a href="https://github.com/JuliaDynamics/Agents.jl">GitHub</a>. This gives us an accurate lower bound of the (satisfied) user count.</p></div></div><div class="admonition is-success" id="Latest-news:-Agents.jl-v7-610a546a8f39158a"><header class="admonition-header">Latest news: Agents.jl v7<a class="admonition-anchor" href="#Latest-news:-Agents.jl-v7-610a546a8f39158a" title="Permalink"></a></header><div class="admonition-body"><p>This new version brings two powerful and experimental features:</p><ol><li>Allowing the agent container to be based on <code>StructVectors</code>, using a Struct-of-Arrays internal layout. This can increase simulation computational performance however it currently only supports single agent types. To use this, pass <code>container = StructVector</code> to <code>StandardABM</code> or <code>EventQueueABM</code> constructors, as well as use the helper construct <code>SoAType{A}</code> for dispatch purposes instead of your agent type <code>A</code> (read the docstring of <code>SoAType</code>).</li><li>Native integration of ABMs with Reinforcement Learning is now provided by the new model type <code>ReinforcementLearningABM</code>. To learn how to use this functionality checkout the new tutorial on the Boltzmann Wealth Model with Reinforcement Learning.</li></ol><p>There is also a minor breaking change: the internal code for plotting has been fully reworked. This does not affect typical users, as all plotting API remains identical, but it does affect users that were extending plotting for custom spaces. As a result of this change, hovering data inspection is currently disabled.</p></div></div><h2 id="Highlights"><a class="docs-heading-anchor" href="#Highlights">Highlights</a><a id="Highlights-1"></a><a class="docs-heading-anchor-permalink" href="#Highlights" title="Permalink"></a></h2><video width="auto" controls autoplay loop>
+}</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/JuliaDynamics/Agents.jl/blob/722297d990e87108b8ea8750683926efe31a4224/src/Agents.jl#L4-L48">source</a></section></details></article><div class="admonition is-info" id="Star-us-on-GitHub!-9939de0e71a436f1"><header class="admonition-header">Star us on GitHub!<a class="admonition-anchor" href="#Star-us-on-GitHub!-9939de0e71a436f1" title="Permalink"></a></header><div class="admonition-body"><p>If you have found this package useful, please consider starring it on <a href="https://github.com/JuliaDynamics/Agents.jl">GitHub</a>. This gives us an accurate lower bound of the (satisfied) user count.</p></div></div><div class="admonition is-success" id="Latest-news:-Agents.jl-v7-610a546a8f39158a"><header class="admonition-header">Latest news: Agents.jl v7<a class="admonition-anchor" href="#Latest-news:-Agents.jl-v7-610a546a8f39158a" title="Permalink"></a></header><div class="admonition-body"><p>This new version brings two powerful and experimental features:</p><ol><li>Allowing the agent container to be based on <code>StructVectors</code>, using a Struct-of-Arrays internal layout. This can increase simulation computational performance however it currently only supports single agent types. To use this, pass <code>container = StructVector</code> to <code>StandardABM</code> or <code>EventQueueABM</code> constructors, as well as use the helper construct <code>SoAType{A}</code> for dispatch purposes instead of your agent type <code>A</code> (read the docstring of <code>SoAType</code>).</li><li>Native integration of ABMs with Reinforcement Learning is now provided by the new model type <code>ReinforcementLearningABM</code>. To learn how to use this functionality checkout the new tutorial on the Boltzmann Wealth Model with Reinforcement Learning.</li></ol><p>There is also a minor breaking change: the internal code for plotting has been fully reworked. This does not affect typical users, as all plotting API remains identical, but it does affect users that were extending plotting for custom spaces. As a result of this change, hovering data inspection is currently disabled.</p></div></div><h2 id="Highlights"><a class="docs-heading-anchor" href="#Highlights">Highlights</a><a id="Highlights-1"></a><a class="docs-heading-anchor-permalink" href="#Highlights" title="Permalink"></a></h2><video width="auto" controls autoplay loop>
 <source src="https://raw.githubusercontent.com/JuliaDynamics/JuliaDynamics/master/videos/agents/showcase.mp4?raw=true" type="video/mp4">
 </video><h3 id="Software-quality"><a class="docs-heading-anchor" href="#Software-quality">Software quality</a><a id="Software-quality-1"></a><a class="docs-heading-anchor-permalink" href="#Software-quality" title="Permalink"></a></h3><ul><li>Free and open source.</li><li>Small learning curve due to intuitive design based on a modular space-agnostic functional modelling implementation.</li><li>User-created models typically have much smaller source code versus implementations in other open source ABM frameworks (<a href="https://github.com/JuliaDynamics/ABM_Framework_Comparisons">proof</a>), making them faster to prototype and modify.</li><li>Excellent computational performance, typically <a href="https://github.com/JuliaDynamics/ABMFrameworksComparison">faster than established competitors</a>.</li><li>High quality, extensive documentation featuring tutorials, example ABM implementations, an <a href="https://juliadynamics.github.io/AgentsExampleZoo.jl/dev/">extra zoo of ABM examples</a>, integration examples with other Julia packages, and developer&#39;s docs.</li></ul><h3 id="Agent-based-modelling-specifically"><a class="docs-heading-anchor" href="#Agent-based-modelling-specifically">Agent based modelling specifically</a><a id="Agent-based-modelling-specifically-1"></a><a class="docs-heading-anchor-permalink" href="#Agent-based-modelling-specifically" title="Permalink"></a></h3><ul><li>Universal model structure where agents are identified by a unique id: <a href="api/#Agents.AgentBasedModel"><code>AgentBasedModel</code></a>.</li><li>Extendable <a href="api/#API">API</a> that provides out of the box thousands of possible agent actions.</li><li>Support for many types of space: arbitrary graphs, regular grids, continuous space</li><li>Support for simulations on Open Street Maps including support for utilizing the road&#39;s max speed limit, finding nearby agents/roads/destinations and pathfinding.<ul><li>See this <a href="examples/zombies/#anna_cobb">highlight</a> for a simulation of the whole city of Chicago.</li></ul></li><li>Modular design allows the creation of entirely new types of space configurations that can be integrated fully with the rest of Agents.jl API with only a few lines of code.</li><li>Multi-agent support, for interactions between disparate agent species.</li><li>Support for both discrete time and continuous time (event queue or jump processes) type of simulations.</li><li>Scheduler interface (with default schedulers), making it easy to activate agents in a specific order (e.g. by the value of some property).</li><li>Automatic data collection in a <code>DataFrame</code> at desired intervals.</li><li>Aggregating collected data during model evolution.</li><li>Distributed computing.</li><li>Batch running and batch data collection.</li><li>Extensive pathfinding capabilities in continuous or discrete spaces.</li><li>Reinforcement learning native integration.</li><li>Customizable visualization support for all kinds of models via the <a href="https://makie.juliaplots.org/stable/">Makie</a> ecosystem: publication-quality graphics and video output.</li><li>Interactive applications for any agent based models, which are created with only 5 lines of code and look like this:</li></ul><video width="auto" controls autoplay loop>
 <source src="https://raw.githubusercontent.com/JuliaDynamics/JuliaDynamics/master/videos/interact/agents.mp4?raw=true" type="video/mp4">
@@ -28,7 +28,7 @@
   volume = {0},
   number = {0},
 }</code></pre><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of Agents.jl was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/work/Agents.jl/Agents.jl/docs/Project.toml`
-  <span class="sgr90">[46ada45e] </span>Agents v7.1.3 `~/work/Agents.jl/Agents.jl`
+  <span class="sgr90">[46ada45e] </span>Agents v7.2.0 `~/work/Agents.jl/Agents.jl`
   <span class="sgr90">[88acaeb2] </span>AgentsExampleZoo v0.1.3
   <span class="sgr90">[6e4b80f9] </span>BenchmarkTools v1.8.0
 <span class="sgr32">⌃</span> <span class="sgr90">[a134a8b2] </span>BlackBoxOptim v0.6.12
@@ -73,9 +73,9 @@ Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × Intel(R) Xeon(R) 6975P-C
+  CPU: 4 × AMD EPYC 9V74 80-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
   GC: Built with stock GC
 Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)
 Environment:
@@ -87,7 +87,7 @@ Environment:
   <span class="sgr90">[7d9f7c33] </span>Accessors v0.1.46
   <span class="sgr90">[79e6a3ab] </span>Adapt v4.8.1
   <span class="sgr90">[35492f91] </span>AdaptivePredicates v1.2.0
-  <span class="sgr90">[46ada45e] </span>Agents v7.1.3 `~/work/Agents.jl/Agents.jl`
+  <span class="sgr90">[46ada45e] </span>Agents v7.2.0 `~/work/Agents.jl/Agents.jl`
   <span class="sgr90">[88acaeb2] </span>AgentsExampleZoo v0.1.3
   <span class="sgr90">[66dad0bd] </span>AliasTables v1.1.3
   <span class="sgr90">[27a7e980] </span>Animations v0.4.2
@@ -139,7 +139,7 @@ Environment:
   <span class="sgr90">[a81c6b42] </span>Compose v0.9.7
   <span class="sgr90">[a33af91c] </span>CompositionsBase v0.1.2
   <span class="sgr90">[ed09eef8] </span>ComputationalResources v0.3.2
-  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.8
+  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.9
   <span class="sgr90">[f0e56b4a] </span>ConcurrentUtilities v2.8.0
   <span class="sgr90">[187b0558] </span>ConstructionBase v1.6.1
   <span class="sgr90">[d38c429a] </span>Contour v0.6.3
@@ -181,7 +181,7 @@ Environment:
   <span class="sgr90">[a4df4552] </span>FastPower v1.5.2
   <span class="sgr90">[5789e2e9] </span>FileIO v1.20.0
 <span class="sgr33">⌅</span> <span class="sgr90">[8fc22ac5] </span>FilePaths v0.8.3
-  <span class="sgr90">[48062228] </span>FilePathsBase v0.9.24
+  <span class="sgr90">[48062228] </span>FilePathsBase v0.9.25
   <span class="sgr90">[1a297f60] </span>FillArrays v1.19.0
 <span class="sgr33">⌅</span> <span class="sgr90">[53c48c17] </span>FixedPointNumbers v0.8.6
 <span class="sgr33">⌅</span> <span class="sgr90">[587475ba] </span>Flux v0.14.25
@@ -272,7 +272,7 @@ Environment:
   <span class="sgr90">[bdcacae8] </span>LoopVectorization v0.12.178
   <span class="sgr90">[c2834f40] </span>MLCore v1.1.0
 <span class="sgr32">⌃</span> <span class="sgr90">[7e8f7934] </span>MLDataDevices v1.5.3
-  <span class="sgr90">[f1d291b0] </span>MLUtils v0.4.16
+  <span class="sgr90">[f1d291b0] </span>MLUtils v0.4.17
   <span class="sgr90">[1914dd2f] </span>MacroTools v0.5.17
 <span class="sgr33">⌅</span> <span class="sgr90">[ee78f7c6] </span>Makie v0.22.10
 <span class="sgr33">⌅</span> <span class="sgr90">[20f20a25] </span>MakieCore v0.9.5
@@ -292,7 +292,7 @@ Environment:
   <span class="sgr90">[0987c9cc] </span>MonteCarloMeasurements v1.5.5
   <span class="sgr90">[e94cdb99] </span>MosaicViews v0.3.4
   <span class="sgr90">[2e0e35c7] </span>Moshi v0.3.13
-  <span class="sgr90">[46d2c3a1] </span>MuladdMacro v0.2.7
+  <span class="sgr90">[46d2c3a1] </span>MuladdMacro v0.2.8
   <span class="sgr90">[872c559c] </span>NNlib v0.9.62
   <span class="sgr90">[77ba4419] </span>NaNMath v1.2.0
   <span class="sgr90">[d9ec5142] </span>NamedTupleTools v0.14.3
@@ -354,9 +354,9 @@ Environment:
   <span class="sgr90">[05181044] </span>RelocatableFolders v1.0.1
   <span class="sgr90">[ae029012] </span>Requires v1.3.1
   <span class="sgr90">[79098fc4] </span>Rmath v0.9.0
-  <span class="sgr90">[f2b01f46] </span>Roots v3.0.17
+  <span class="sgr90">[f2b01f46] </span>Roots v3.0.18
   <span class="sgr90">[6038ab10] </span>Rotations v1.7.1
-  <span class="sgr90">[5eaf0fd0] </span>RoundingEmulator v0.2.1
+  <span class="sgr90">[5eaf0fd0] </span>RoundingEmulator v0.2.2
   <span class="sgr90">[7e49a35a] </span>RuntimeGeneratedFunctions v0.5.27
   <span class="sgr90">[fdea26ae] </span>SIMD v3.10.1
   <span class="sgr90">[94e857df] </span>SIMDTypes v0.1.0
@@ -364,7 +364,7 @@ Environment:
   <span class="sgr90">[322a6be2] </span>Sass v0.2.0
 <span class="sgr33">⌅</span> <span class="sgr90">[0bca4576] </span>SciMLBase v2.101.0
   <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.30.5
-  <span class="sgr90">[431bcebd] </span>SciMLPublic v1.3.0
+  <span class="sgr90">[431bcebd] </span>SciMLPublic v1.3.1
   <span class="sgr90">[53ae85a6] </span>SciMLStructures v1.10.6
   <span class="sgr90">[7e506255] </span>ScopedValues v1.6.2
   <span class="sgr90">[6c6a2e73] </span>Scratch v1.3.0
@@ -384,7 +384,7 @@ Environment:
   <span class="sgr90">[d4ead438] </span>SpatialIndexing v0.1.6
   <span class="sgr90">[276daf66] </span>SpecialFunctions v2.9.2
   <span class="sgr90">[cae243ae] </span>StackViews v0.1.2
-  <span class="sgr90">[aedffcd0] </span>Static v1.4.6
+  <span class="sgr90">[aedffcd0] </span>Static v1.4.7
   <span class="sgr90">[0d7ed370] </span>StaticArrayInterface v1.10.0
   <span class="sgr90">[90137ffa] </span>StaticArrays v1.9.26
   <span class="sgr90">[1e83bf80] </span>StaticArraysCore v1.4.5
@@ -403,14 +403,14 @@ Environment:
 <span class="sgr33">⌅</span> <span class="sgr90">[899adc3e] </span>TensorBoardLogger v0.1.26
   <span class="sgr90">[62fd8b95] </span>TensorCore v0.1.1
   <span class="sgr90">[1c621080] </span>TestItems v1.1.0
-  <span class="sgr90">[8290d209] </span>ThreadingUtilities v0.5.7
+  <span class="sgr90">[8290d209] </span>ThreadingUtilities v0.5.8
   <span class="sgr90">[731e570b] </span>TiffImages v0.11.10
   <span class="sgr90">[06e1c1a7] </span>TiledIteration v0.5.0
   <span class="sgr90">[3bb67fe8] </span>TranscodingStreams v0.11.3
   <span class="sgr90">[410a4b4d] </span>Tricks v0.1.13
   <span class="sgr90">[981d1d27] </span>TriplotBase v0.1.0
   <span class="sgr90">[781d530d] </span>TruncatedStacktraces v1.4.0
-  <span class="sgr90">[5c2747f8] </span>URIs v1.7.3
+  <span class="sgr90">[5c2747f8] </span>URIs v1.8.0
   <span class="sgr90">[3a884ed6] </span>UnPack v1.0.2
   <span class="sgr90">[1cfade01] </span>UnicodeFun v0.4.1
   <span class="sgr90">[b8865327] </span>UnicodePlots v3.9.0
@@ -425,7 +425,7 @@ Environment:
   <span class="sgr90">[76eceee3] </span>WorkerUtilities v1.6.1
 <span class="sgr33">⌅</span> <span class="sgr90">[e88e6eb3] </span>Zygote v0.6.77
   <span class="sgr90">[700de1a5] </span>ZygoteRules v0.2.8
-  <span class="sgr90">[6e34b625] </span>Bzip2_jll v1.0.10
+  <span class="sgr90">[6e34b625] </span>Bzip2_jll v1.0.11
   <span class="sgr90">[4e9b3aee] </span>CRlibm_jll v1.0.3+0
   <span class="sgr90">[83423d85] </span>Cairo_jll v1.18.8+1
   <span class="sgr90">[a38c48d9] </span>CoreMath_jll v0.1.0+0
@@ -445,7 +445,7 @@ Environment:
   <span class="sgr90">[59f7168a] </span>Giflib_jll v6.1.3+0
   <span class="sgr90">[020c3dae] </span>Git_LFS_jll v3.8.1+0
   <span class="sgr90">[f8c6e375] </span>Git_jll v2.56.0+0
-  <span class="sgr90">[7746bdde] </span>Glib_jll v2.90.2+0
+  <span class="sgr90">[7746bdde] </span>Glib_jll v2.90.3+0
   <span class="sgr90">[3b182d85] </span>Graphite2_jll v1.3.16+0
   <span class="sgr90">[528830af] </span>Gumbo_jll v0.10.2+0
   <span class="sgr90">[2e76f6c2] </span>HarfBuzz_jll v100.15002.0+0
@@ -459,7 +459,7 @@ Environment:
   <span class="sgr90">[1d63c593] </span>LLVMOpenMP_jll v23.1.1+0
 <span class="sgr33">⌅</span> <span class="sgr90">[e9f186c6] </span>Libffi_jll v3.4.7+0
   <span class="sgr90">[7e76a0d4] </span>Libglvnd_jll v1.7.2+0
-  <span class="sgr90">[94ce4f54] </span>Libiconv_jll v1.18.1
+  <span class="sgr90">[94ce4f54] </span>Libiconv_jll v1.18.2
   <span class="sgr90">[4b2f31a3] </span>Libmount_jll v2.42.4+0
   <span class="sgr90">[89763e89] </span>Libtiff_jll v4.7.3+0
   <span class="sgr90">[38a345b3] </span>Libuuid_jll v2.42.4+0
@@ -484,7 +484,7 @@ Environment:
   <span class="sgr90">[f50d1b31] </span>Rmath_jll v0.5.2+0
   <span class="sgr90">[a44049a8] </span>Vulkan_Loader_jll v1.3.243+0
   <span class="sgr90">[a2964d1f] </span>Wayland_jll v1.24.0+0
-  <span class="sgr90">[02c8fc9c] </span>XML2_jll v2.15.6
+  <span class="sgr90">[02c8fc9c] </span>XML2_jll v2.15.7
   <span class="sgr90">[ffd25f8a] </span>XZ_jll v5.8.5+0
   <span class="sgr90">[f67eecfb] </span>Xorg_libICE_jll v1.1.2+0
   <span class="sgr90">[c834827a] </span>Xorg_libSM_jll v1.2.6+0
@@ -583,4 +583,4 @@ Environment:
   <span class="sgr90">[8e850b90] </span>libblastrampoline_jll v5.15.0+0
   <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.70.0+0
   <span class="sgr90">[3f19e933] </span>p7zip_jll v17.8.5+0
-<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr32">⌃</span> and <span class="sgr33">⌅</span> have new versions available. Those with <span class="sgr32">⌃</span> may be upgradable, but those with <span class="sgr33">⌅</span> are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/Agents/Agents.jl/tree/gh-pages/v7.1.3/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/Agents/Agents.jl/tree/gh-pages/v7.1.3/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="tutorial/">Tutorial »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 16:31">Friday 18 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr32">⌃</span> and <span class="sgr33">⌅</span> have new versions available. Those with <span class="sgr32">⌃</span> may be upgradable, but those with <span class="sgr33">⌅</span> are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/Agents/Agents.jl/tree/gh-pages/v7.2.0/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/Agents/Agents.jl/tree/gh-pages/v7.2.0/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="tutorial/">Tutorial »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 21 December 2026 22:27">Monday 21 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
