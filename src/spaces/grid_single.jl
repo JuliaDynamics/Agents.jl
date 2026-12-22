@@ -96,7 +96,7 @@ function nearby_ids(
     nindices = get_offset_indices(model, r)
     stored_ids = abmspace(model).stored_ids
     space_size = spacesize(model)
-    do_bounds = !all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    do_bounds = !is_far_from_walls(pos, r, space_size)
     ids_iterator = PeriodicNearbyIDS{D, eltype(nindices), typeof(stored_ids)}(
         pos, length(nindices), nindices, stored_ids, space_size, do_bounds
     )
@@ -110,7 +110,7 @@ function nearby_ids(
     nindices = get_offset_indices(model, r)
     stored_ids = abmspace(model).stored_ids
     space_size = spacesize(model)
-    do_bounds = !all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    do_bounds = !is_far_from_walls(pos, r, space_size)
     ids_iterator = NonPeriodicNearbyIDS{D, eltype(nindices), typeof(stored_ids)}(
         pos, length(nindices), nindices, stored_ids, space_size, do_bounds
     )
@@ -176,7 +176,7 @@ function nearby_ids(
     space_size = size(stored_ids)
     position_iterator = (pos .+ β for β in nindices)
     # check if we are far from the wall to skip bounds checks
-    if all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    if is_far_from_walls(pos, r, space_size)
         ids_iterator = (
             stored_ids[p...] for p in position_iterator
                 if stored_ids[p...] != 0

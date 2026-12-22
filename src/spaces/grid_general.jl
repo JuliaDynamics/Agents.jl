@@ -177,6 +177,43 @@ function offsets_within_radius_no_0(space::AbstractGridSpace{D}, r::Real) where 
     end
     return βs
 end
+# Dimension-dependent distances, `r::NTuple{D,Int}`. These are not stored in the space.
+function offsets_within_radius(model::ABM, r::NTuple{D, Int}) where {D}
+    return offsets_within_radius(abmspace(model), r)
+end
+function offsets_within_radius(space::AbstractGridSpace{D}, r::NTuple{D, Int}) where {D}
+    return calculate_offsets(space, r)
+end
+function offsets_within_radius_no_0(model::ABM, r::NTuple{D, Int}) where {D}
+    return offsets_within_radius_no_0(abmspace(model), r)
+end
+function offsets_within_radius_no_0(space::AbstractGridSpace{D}, r::NTuple{D, Int}) where {D}
+    return filter!(β -> any(!iszero, β), calculate_offsets(space, r))
+end
+
+function calculate_offsets(space::AbstractGridSpace{D, P}, r::NTuple{D, Int}) where {D, P}
+    check_chebyshev(space)
+    space_size = spacesize(space)
+    ranges = ntuple(D) do i
+        s = space_size[i]
+        # in periodic dimensions, do not reach the same position from both sides
+        isperiodic = P isa Bool ? P : P[i]
+        rᵢ = min(r[i], isperiodic ? s ÷ 2 : s)
+        -rᵢ:(rᵢ - (isperiodic && 2rᵢ == s))
+    end
+    return vec(collect(Iterators.product(ranges...)))
+end
+
+function check_chebyshev(space::AbstractGridSpace)
+    space.metric == :chebyshev && return
+    throw(ArgumentError("Dimension-dependent distances require the `:chebyshev` metric."))
+end
+
+# Whether all positions within `r` are inside the space, so that bounds checks can be skipped
+@inline is_far_from_walls(pos::NTuple{D, Int}, r::Real, space_size) where {D} =
+    all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+@inline is_far_from_walls(pos::NTuple{D, Int}, r::NTuple{D, Int}, space_size) where {D} =
+    all(i -> r[i] < pos[i] <= space_size[i] - r[i], 1:D)
 
 # `nearby_positions` is easy, uses same code as `neaby_ids` of `GridSpaceSingle` but
 # utilizes the above `offsets_within_radius_no_0`. We complicated it a bit more because
@@ -192,7 +229,7 @@ function nearby_positions(
     nindices = get_indices_f(space, r)
     space_size = spacesize(space)
     stored_ids = space.stored_ids
-    do_bounds = !all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    do_bounds = !is_far_from_walls(pos, r, space_size)
     return PeriodicNearbyPositions{D, eltype(nindices), typeof(stored_ids)}(
         pos, length(nindices), nindices, stored_ids, space_size, do_bounds
     )
@@ -204,7 +241,7 @@ function nearby_positions(
     nindices = get_indices_f(space, r)
     space_size = spacesize(space)
     stored_ids = space.stored_ids
-    do_bounds = !all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    do_bounds = !is_far_from_walls(pos, r, space_size)
     return NonPeriodicNearbyPositions{D, eltype(nindices), typeof(stored_ids)}(
         pos, length(nindices), nindices, stored_ids, space_size, do_bounds
     )
@@ -219,7 +256,7 @@ function nearby_positions(
     nindices = get_indices_f(space, r)
     space_size = size(space)
     # check if we are far from the wall to skip bounds checks
-    if all(i -> r < pos[i] <= space_size[i] - r, 1:D)
+    if is_far_from_walls(pos, r, space_size)
         return (n .+ pos for n in nindices)
     else
         return (
@@ -279,8 +316,16 @@ end
 Base.IteratorSize(::Type{<:NonPeriodicNearbyPositions}) = Base.SizeUnknown()
 Base.eltype(::NonPeriodicNearbyPositions{D}) where {D} = GridPos{D}
 
+# Whether a position in the space has any other position within `r`. All metrics include the
+# direct neighbors for `r ≥ 1`, so it is enough to find a dimension in which we can move.
+has_nearby_positions(space::AbstractGridSpace, r::Real) = r ≥ 1 && any(>(1), spacesize(space))
+has_nearby_positions(space::AbstractGridSpace{D}, r::NTuple{D, Int}) where {D} =
+    any(i -> r[i] ≥ 1 && spacesize(space)[i] > 1, 1:D)
+
 function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D, false}}, r = 1; kwargs...) where {D}
     nindices = offsets_within_radius_no_0(abmspace(model), r)
+    # without this check, the loop below would never end
+    has_nearby_positions(abmspace(model), r) || return nothing
     stored_ids = abmspace(model).stored_ids
     rng = abmrng(model)
     while true
@@ -293,11 +338,19 @@ end
 
 function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D, true}}, r = 1; kwargs...) where {D}
     nindices = offsets_within_radius_no_0(abmspace(model), r)
+    has_nearby_positions(abmspace(model), r) || return nothing
     stored_ids = abmspace(model).stored_ids
     chosen_offset = rand(abmrng(model), nindices)
     chosen_pos = pos .+ chosen_offset
     checkbounds(Bool, stored_ids, chosen_pos...) && return chosen_pos
     return mod1.(chosen_pos, spacesize(model))
+end
+
+# Mixed periodicity. Without the check, sampling throws an error if there are no offsets.
+function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D}}, r = 1; kwargs...) where {D}
+    iter = nearby_positions(pos, model, r)
+    has_nearby_positions(abmspace(model), r) || return nothing
+    return itsample(abmrng(model), iter, StreamSampling.AlgRSWRSKIP())
 end
 
 ###################################################################

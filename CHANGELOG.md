@@ -3,6 +3,10 @@
 - Agents now display one field per line in the REPL, with each field's name, type
   and value. For `@multiagent` types this shows the wrapped variant and its fields.
   `repr`, string interpolation and agents inside collections still print compactly (#965).
+- Dimension-dependent distances, such as `r = (1, 3)`, now work for all `nearby_*`
+  functions in `GridSpace` and `GridSpaceSingle`, periodic or not (#1053).
+- `random_nearby_position` now returns `nothing` in grid spaces when there are no nearby
+  positions, instead of looping forever or throwing an error.
 
 # v7.1
 

@@ -248,7 +248,7 @@ function nearby_ids(
         model::ABM{<:GridSpace},
         r::Vector{Tuple{Int64, UnitRange{Int64}}},
     ) where {D}
-    @assert abmspace(model).metric == :chebyshev
+    check_chebyshev(abmspace(model))
     dims = first.(r)
     vidx = []
     for d in 1:ndims(abmspace(model).stored_ids)
@@ -261,8 +261,13 @@ function nearby_ids(
     return Iterators.flatten(s)
 end
 
-function bound_range(unbound, d, space::GridSpace{D, false}) where {D}
-    return range(max(unbound.start, 1), stop = min(unbound.stop, spacesize(space)[d]))
+function bound_range(unbound, d, space::GridSpace{D, P}) where {D, P}
+    s = spacesize(space)[d]
+    if P isa Bool ? P : P[d]
+        return unique(mod1.(unbound, s))
+    else
+        return max(first(unbound), 1):min(last(unbound), s)
+    end
 end
 
 #######################################################################################
