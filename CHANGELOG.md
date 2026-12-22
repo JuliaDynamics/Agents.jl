@@ -4,6 +4,8 @@
   instead of internal ABM fields (#1202, #1220).
 - Dimension-dependent distances, such as `r = (1, 3)`, now work for all `nearby_*`
   functions in `GridSpace` and `GridSpaceSingle`, periodic or not (#1053).
+- `random_nearby_position` now returns `nothing` in grid spaces when there are no nearby
+  positions, instead of looping forever or throwing an error.
 
 # v7
 

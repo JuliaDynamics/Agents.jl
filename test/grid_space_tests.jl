@@ -524,3 +524,23 @@ end
     @test_throws ArgumentError nearby_positions((1, 1), model, (1, 2))
     @test_throws ArgumentError nearby_ids((1, 1), model, (1, 2))
 end
+
+@testset "random_nearby_position without nearby positions" begin
+    @testset "$(SpaceType), periodic = $(periodic)" for SpaceType in (GridSpace, GridSpaceSingle),
+            periodic in (true, false, (true, false))
+
+        space(dims) = SpaceType(dims; periodic, metric = :chebyshev)
+        model = StandardABM(GridAgent{2}, space((1, 3)); warn_deprecation = false)
+        # we can only move in the second dimension
+        for r in ((1, 0), (0, 0), 0)
+            @test isnothing(random_nearby_position((1, 1), model, r))
+        end
+        for r in ((0, 1), (1, 1), 1)
+            @test random_nearby_position((1, 2), model, r) in ((1, 1), (1, 3))
+        end
+        model = StandardABM(GridAgent{2}, space((1, 1)); warn_deprecation = false)
+        for r in ((1, 1), 1)
+            @test isnothing(random_nearby_position((1, 1), model, r))
+        end
+    end
+end

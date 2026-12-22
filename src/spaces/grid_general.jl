@@ -316,8 +316,16 @@ end
 Base.IteratorSize(::Type{<:NonPeriodicNearbyPositions}) = Base.SizeUnknown()
 Base.eltype(::NonPeriodicNearbyPositions{D}) where {D} = GridPos{D}
 
+# Whether a position in the space has any other position within `r`. All metrics include the
+# direct neighbors for `r ≥ 1`, so it is enough to find a dimension in which we can move.
+has_nearby_positions(space::AbstractGridSpace, r::Real) = r ≥ 1 && any(>(1), spacesize(space))
+has_nearby_positions(space::AbstractGridSpace{D}, r::NTuple{D, Int}) where {D} =
+    any(i -> r[i] ≥ 1 && spacesize(space)[i] > 1, 1:D)
+
 function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D, false}}, r = 1; kwargs...) where {D}
     nindices = offsets_within_radius_no_0(abmspace(model), r)
+    # without this check, the loop below would never end
+    has_nearby_positions(abmspace(model), r) || return nothing
     stored_ids = abmspace(model).stored_ids
     rng = abmrng(model)
     while true
@@ -330,11 +338,19 @@ end
 
 function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D, true}}, r = 1; kwargs...) where {D}
     nindices = offsets_within_radius_no_0(abmspace(model), r)
+    has_nearby_positions(abmspace(model), r) || return nothing
     stored_ids = abmspace(model).stored_ids
     chosen_offset = rand(abmrng(model), nindices)
     chosen_pos = pos .+ chosen_offset
     checkbounds(Bool, stored_ids, chosen_pos...) && return chosen_pos
     return mod1.(chosen_pos, spacesize(model))
+end
+
+# Mixed periodicity. Without the check, sampling throws an error if there are no offsets.
+function random_nearby_position(pos::GridPos{D}, model::ABM{<:AbstractGridSpace{D}}, r = 1; kwargs...) where {D}
+    iter = nearby_positions(pos, model, r)
+    has_nearby_positions(abmspace(model), r) || return nothing
+    return itsample(abmrng(model), iter, StreamSampling.AlgRSWRSKIP())
 end
 
 ###################################################################
