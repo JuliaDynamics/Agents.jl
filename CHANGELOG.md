@@ -3,6 +3,11 @@
 - Agents now display one field per line in the REPL, with each field's name, type
   and value. For `@multiagent` types this shows the wrapped variant and its fields.
   `repr`, string interpolation and agents inside collections still print compactly (#965).
+- `add_agent_to_space!` and `remove_agent_from_space!` are now public and exported.
+  They let an agent leave the space while staying in the model, and be put back later (#1154).
+- `remove_agent_from_space!` in `GridSpaceSingle` now throws an error if the agent is not
+  in the space, like the other spaces, instead of clearing whichever agent is at its position.
+  `OpenStreetMapSpace` gives the same clear error instead of a `MethodError`.
 
 # v7.1
 
