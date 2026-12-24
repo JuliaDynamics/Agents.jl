@@ -3,6 +3,8 @@
 - Agents now display one field per line in the REPL, with each field's name, type
   and value. For `@multiagent` types this shows the wrapped variant and its fields.
   `repr`, string interpolation and agents inside collections still print compactly (#965).
+- New keyword `linesaxes` in `abmexploration` to customize the axes of the collected
+  data plots, for example with a logarithmic scale (#1136).
 
 # v7.1
 
