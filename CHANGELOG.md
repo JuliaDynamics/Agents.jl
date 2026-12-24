@@ -3,6 +3,8 @@
 - Agents now display one field per line in the REPL, with each field's name, type
   and value. For `@multiagent` types this shows the wrapped variant and its fields.
   `repr`, string interpolation and agents inside collections still print compactly (#965).
+- `run!` can now collect agent data whose type differs between agents or changes
+  during the simulation (#1096).
 
 # v7.1
 
