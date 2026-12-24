@@ -56,7 +56,7 @@ function Agents.abmplot!(
         # Preplot
         heatarray = nothing,
         heatkwargs = NamedTuple(),
-        preplot! = (args...,) -> nothing,
+        preplot! = (args...) -> nothing,
         add_colorbar = true,
         colorbar_label = "",
         adjust_aspect = true,
