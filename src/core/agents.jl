@@ -358,3 +358,31 @@ macro multiagent(typedef)
 end
 
 constructor(MultiAgent::Type, Variant::Type) = (args...; kwargs...) -> MultiAgent(Variant(args...; kwargs...))
+
+###########################################################################################
+# Pretty printing
+###########################################################################################
+# Only the `text/plain` display (what the REPL shows) is customized. The two-argument
+# `show` keeps Julia's default, so `repr`, string interpolation and agents inside
+# collections still print compactly as `AgentType(1, (1, 1), true, 1)`.
+function Base.show(io::IO, ::MIME"text/plain", agent::A) where {A <: AbstractAgent}
+    if LightSumTypes.is_sumtype(A)
+        # `@multiagent` types wrap one variant; print the variant's fields.
+        inner = LightSumTypes.variant(agent)
+        print(io, A, " (variant ", typeof(inner), ")")
+    else
+        inner = agent
+        print(io, A)
+    end
+    T = typeof(inner)
+    compact = IOContext(io, :compact => true)
+    for (i, name) in enumerate(fieldnames(T))
+        print(io, "\n  ", name, "::", fieldtype(T, i), " = ")
+        if isdefined(inner, name)
+            show(compact, getfield(inner, name))
+        else
+            print(io, "#undef")
+        end
+    end
+    return nothing
+end
